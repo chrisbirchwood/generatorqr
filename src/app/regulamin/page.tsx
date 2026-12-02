@@ -61,7 +61,7 @@ export default function RegulaminPage() {
               narzędziem do generowania kodów QR.
             </p>
             <p>
-              Operatorem serwisu oraz Administratorem Danych Osobowych jest
+              Operatorem serwisu oraz Administratorem Danych Osobowych jest{" "}
               {COMPANY_NAME} W sprawach związanych z prywatnością
               i działaniem serwisu możesz kontaktować się mailowo pod adresem:{" "}
               <a
