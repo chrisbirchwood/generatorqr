@@ -1136,6 +1136,7 @@ export default function Home() {
             <p>{t("footer.local")}</p>
             <p className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
               <span>{t("footer.createdBy")} <span className="text-zinc-700 dark:text-zinc-400 font-medium">{COMPANY_NAME}</span></span>
+              <span>Krzysztof Brzezina</span>
               <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">|</span>
               <a
                 href="tel:+48500435697"

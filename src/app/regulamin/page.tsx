@@ -62,7 +62,7 @@ export default function RegulaminPage() {
             </p>
             <p>
               Operatorem serwisu oraz Administratorem Danych Osobowych jest{" "}
-              {COMPANY_NAME} W sprawach związanych z prywatnością
+              {COMPANY_NAME}, ul. 3 Maja 30a, Rybnik. W sprawach związanych z prywatnością
               i działaniem serwisu możesz kontaktować się mailowo pod adresem:{" "}
               <a
                 href={`mailto:${COMPANY_EMAIL}`}
