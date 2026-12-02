@@ -974,14 +974,14 @@ describe("Home komponent", () => {
 
   it("wyswietla dane kontaktowe autora", () => {
     renderWithProviders(<Home />);
-    expect(screen.getByText("Krzysztof Brzezina")).toBeInTheDocument();
-    expect(screen.getByText("WhatsApp 517 466 553")).toHaveAttribute(
+    expect(screen.getByText("BRZN sp. z o.o.")).toBeInTheDocument();
+    expect(screen.getByText("+48 500 435 697")).toHaveAttribute(
       "href",
-      "https://wa.me/48517466553"
+      "tel:+48500435697"
     );
-    expect(screen.getByText("krzysztof.brzezina@gmail.com")).toHaveAttribute(
+    expect(screen.getByText("kontakt@brzn.pl")).toHaveAttribute(
       "href",
-      "mailto:krzysztof.brzezina@gmail.com"
+      "mailto:kontakt@brzn.pl"
     );
   });
 

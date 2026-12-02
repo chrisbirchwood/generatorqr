@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL } from "../site";
+import CookieNotice from "../components/CookieNotice";
+import { COMPANY_NAME, COMPANY_EMAIL, SITE_URL } from "../site";
 
 export const metadata: Metadata = {
   title: "Regulamin i Polityka Prywatności - Generator QR",
@@ -61,13 +62,13 @@ export default function RegulaminPage() {
             </p>
             <p>
               Operatorem serwisu oraz Administratorem Danych Osobowych jest
-              Krzysztof Brzezina. W sprawach związanych z prywatnością
+              {COMPANY_NAME} W sprawach związanych z prywatnością
               i działaniem serwisu możesz kontaktować się mailowo pod adresem:{" "}
               <a
-                href="mailto:krzysztof.brzezina@gmail.com"
+                href={`mailto:${COMPANY_EMAIL}`}
                 className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
               >
-                krzysztof.brzezina@gmail.com
+                {COMPANY_EMAIL}
               </a>
             </p>
           </section>
@@ -128,14 +129,11 @@ export default function RegulaminPage() {
             </ul>
           </section>
 
-          <section>
+          <section id="cookies">
             <h2 className="text-lg font-semibold text-slate-900 mb-3">
               4. Analityka i pliki cookies
             </h2>
-            <p className="mb-3">
-              Serwis nie używa tradycyjnych ciasteczek (cookies) do śledzenia
-              użytkowników.
-            </p>
+            <CookieNotice />
           </section>
 
           <section>
@@ -180,7 +178,7 @@ export default function RegulaminPage() {
           </section>
 
           <p className="text-xs text-slate-400 pt-4 border-t border-slate-100">
-            Ostatnia aktualizacja: 6 marca 2026
+            Ostatnia aktualizacja: 2 grudnia 2026
           </p>
         </div>
       </div>

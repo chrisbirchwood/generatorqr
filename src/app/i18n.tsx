@@ -1,5 +1,6 @@
 "use client";
 
+import { COMPANY_NAME } from "./site";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 export type Locale = "pl" | "en";
@@ -94,7 +95,7 @@ const translations = {
     "footer.local": "Kody generowane lokalnie.",
     "footer.createdBy": "Stworzone przez",
     "footer.terms": "Regulamin i polityka",
-    "footer.cookies": "Ustawienia cookies",
+    "footer.cookies": "Cookies",
 
     // Theme
     "theme.toggle": "Przełącz motyw",
@@ -108,10 +109,7 @@ const translations = {
     "error.generation": "Nie udalo sie wygenerowac kodu QR",
 
     // Cookie banner
-    "cookie.text": "Strona korzysta z analityki Vercel, aby mierzyć odwiedziny. Dane są anonimowe i nie są udostępniane podmiotom trzecim.",
-    "cookie.moreInfo": "Więcej informacji",
-    "cookie.reject": "Odrzuć",
-    "cookie.accept": "Akceptuj",
+    "cookie.text": `${COMPANY_NAME} zapisuje wybrany język i motyw w pamięci lokalnej przeglądarki (localStorage). Generator nie korzysta z analityki odwiedzin ani z plików cookies do śledzenia użytkowników.`,
 
     // Language
     "lang.switch": "Zmień język",
@@ -203,7 +201,7 @@ const translations = {
     "footer.local": "Codes generated locally.",
     "footer.createdBy": "Created by",
     "footer.terms": "Terms & privacy",
-    "footer.cookies": "Cookie settings",
+    "footer.cookies": "Cookies",
 
     // Theme
     "theme.toggle": "Toggle theme",
@@ -217,10 +215,7 @@ const translations = {
     "error.generation": "Failed to generate QR code",
 
     // Cookie banner
-    "cookie.text": "This site uses Vercel Analytics to measure visits. Data is anonymous and not shared with third parties.",
-    "cookie.moreInfo": "More info",
-    "cookie.reject": "Reject",
-    "cookie.accept": "Accept",
+    "cookie.text": `${COMPANY_NAME} stores your language and theme preferences in your browser (localStorage). The generator uses no visitor analytics or tracking cookies.`,
 
     // Language
     "lang.switch": "Change language",

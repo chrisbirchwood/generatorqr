@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { SITE_URL } from "./site";
+import { COMPANY_NAME, COMPANY_EMAIL, SITE_URL } from "./site";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { I18nProvider } from "./i18n";
 import "./globals.css";
@@ -65,9 +65,9 @@ export default function RootLayout({
                 priceCurrency: "PLN",
               },
               author: {
-                "@type": "Person",
-                name: "Krzysztof Brzezina",
-                email: "krzysztof.brzezina@gmail.com",
+                "@type": "Organization",
+                name: COMPANY_NAME,
+                email: COMPANY_EMAIL,
               },
             }),
           }}

@@ -15,14 +15,6 @@ function getValidationError(page: Page) {
   return page.locator("#qr-url-error");
 }
 
-/** Odrzuca cookie banner jesli jest widoczny */
-async function dismissCookieBanner(page: Page) {
-  const rejectBtn = page.getByRole("button", { name: /odrzuć|reject/i });
-  if (await rejectBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-    await rejectBtn.click();
-  }
-}
-
 // ─── Strona glowna ───────────────────────────────────────────────────────────
 
 test.describe("Strona glowna", () => {
@@ -42,9 +34,9 @@ test.describe("Strona glowna", () => {
   });
 
   test("wyswietla dane kontaktowe w stopce", async ({ page }) => {
-    await expect(page.getByText("Krzysztof Brzezina")).toBeVisible();
-    await expect(page.getByText("WhatsApp 517 466 553")).toBeVisible();
-    await expect(page.getByText("krzysztof.brzezina@gmail.com")).toBeVisible();
+    await expect(page.getByText("BRZN sp. z o.o.")).toBeVisible();
+    await expect(page.getByText("+48 500 435 697")).toBeVisible();
+    await expect(page.getByText("kontakt@brzn.pl")).toBeVisible();
   });
 
   test("wyswietla link do regulaminu", async ({ page }) => {
@@ -95,7 +87,6 @@ test.describe("Typy kodow QR", () => {
 test.describe("Wizytowka (vCard)", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    await dismissCookieBanner(page);
     await page.getByRole("button", { name: /wizyt|vcard/i }).click();
   });
 
@@ -258,7 +249,6 @@ test.describe("Generowanie kodow QR", () => {
   });
 
   test("powrot do formularza po kliknieciu edytuj", async ({ page }) => {
-    await dismissCookieBanner(page);
     await getInput(page).fill("https://example.com");
     await getGenerateButton(page).click();
 
@@ -279,7 +269,6 @@ test.describe("Generowanie kodow QR", () => {
 test.describe("Akcje na wygenerowanym QR", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    await dismissCookieBanner(page);
     await getInput(page).fill("https://example.com");
     await getGenerateButton(page).click();
     await expect(page.getByAltText(/kod qr|qr code/i)).toBeVisible({ timeout: 10000 });
@@ -369,7 +358,6 @@ test.describe("Tryb zaawansowany", () => {
   });
 
   test("generuje QR z preset logo", async ({ page }) => {
-    await dismissCookieBanner(page);
     await page.getByRole("button", { name: /logo instagram/i }).click();
     await getInput(page).fill("https://instagram.com/test");
     await getGenerateButton(page).click();
@@ -447,46 +435,11 @@ test.describe("Przelacznik jezyka (i18n)", () => {
   });
 });
 
-// ─── Cookie banner ──────────────────────────────────────────────────────────
-
-test.describe("Cookie banner", () => {
-  test("wyswietla banner przy pierwszej wizycie", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByText(/analityki vercel|vercel analytics/i)).toBeVisible();
-    await expect(page.getByRole("button", { name: /akceptuj|accept/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /odrzuć|reject/i })).toBeVisible();
-  });
-
-  test("ukrywa banner po akceptacji", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /akceptuj|accept/i }).click();
-    await expect(page.getByText(/analityki vercel|vercel analytics/i)).not.toBeVisible();
-
-    // Po przeladowaniu banner nie wraca
-    await page.reload();
-    await expect(page.getByRole("heading", { name: /generator qr|qr generator/i })).toBeVisible();
-    await expect(page.getByText(/analityki vercel|vercel analytics/i)).not.toBeVisible();
-  });
-
-  test("ukrywa banner po odrzuceniu", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /odrzuć|reject/i }).click();
-    await expect(page.getByText(/analityki vercel|vercel analytics/i)).not.toBeVisible();
-  });
-
-  test("resetuje zgode przez przycisk ustawienia cookies", async ({ page }) => {
-    await page.goto("/");
-
-    // Akceptuj cookies
-    await page.getByRole("button", { name: /akceptuj|accept/i }).click();
-    await expect(page.getByText(/analityki vercel|vercel analytics/i)).not.toBeVisible();
-
-    // Klik "Ustawienia cookies" w stopce
-    await page.getByRole("button", { name: /ustawienia cookies|cookie settings/i }).click();
-
-    // Banner powinien sie pojawic ponownie
-    await expect(page.getByText(/analityki vercel|vercel analytics/i)).toBeVisible();
-  });
+test("opens the company cookie policy from the footer", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Cookies", exact: true }).click();
+  await expect(page).toHaveURL(/\/regulamin\/#cookies$/);
+  await expect(page.locator("#cookies")).toContainText("BRZN sp. z o.o.");
 });
 
 // ─── Strona regulaminu ──────────────────────────────────────────────────────
@@ -494,20 +447,14 @@ test.describe("Cookie banner", () => {
 test.describe("Strona regulaminu", () => {
   test("otwiera strone regulaminu", async ({ page }) => {
     await page.goto("/regulamin");
-    await expect(page).toHaveURL("/regulamin");
+    await expect(page).toHaveURL(/\/regulamin\/?$/);
     await expect(page.getByRole("heading", { name: /regulamin/i })).toBeVisible();
   });
 
   test("nawigacja z formularza do regulaminu", async ({ page }) => {
     await page.goto("/");
-    // Czekamy az banner sie pojawi i odrzucamy
-    const rejectBtn = page.getByRole("button", { name: /odrzuć|reject/i });
-    await expect(rejectBtn).toBeVisible({ timeout: 5000 });
-    await rejectBtn.click();
-    await expect(rejectBtn).not.toBeVisible();
-
     await page.getByRole("link", { name: /regulamin|terms/i }).click();
-    await expect(page).toHaveURL("/regulamin");
+    await expect(page).toHaveURL(/\/regulamin\/?$/);
   });
 });
 

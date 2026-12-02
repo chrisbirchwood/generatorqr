@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
-import { resetCookieConsent } from "./components/CookieBanner";
+import { COMPANY_EMAIL, COMPANY_NAME } from "./site";
 import { useI18n, LanguageSwitcher, type TranslationKey } from "./i18n";
 import {
   DEFAULT_QR_APPEARANCE,
@@ -1135,22 +1135,20 @@ export default function Home() {
           <div className="text-zinc-500 dark:text-zinc-500 text-[11px] mt-6 space-y-1.5 text-center transition-colors">
             <p>{t("footer.local")}</p>
             <p className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
-              <span>{t("footer.createdBy")} <span className="text-zinc-700 dark:text-zinc-400 font-medium">Krzysztof Brzezina</span></span>
+              <span>{t("footer.createdBy")} <span className="text-zinc-700 dark:text-zinc-400 font-medium">{COMPANY_NAME}</span></span>
               <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">|</span>
               <a
-                href="https://wa.me/48517466553"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="tel:+48500435697"
                 className="text-blue-600 dark:text-gold-500 hover:text-blue-500 dark:hover:text-gold-400 font-medium transition-colors"
               >
-                WhatsApp 517 466 553
+                +48 500 435 697
               </a>
               <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">|</span>
               <a
-                href="mailto:krzysztof.brzezina@gmail.com"
+                href={`mailto:${COMPANY_EMAIL}`}
                 className="text-blue-600 dark:text-gold-500 hover:text-blue-500 dark:hover:text-gold-400 font-medium transition-colors"
               >
-                krzysztof.brzezina@gmail.com
+                {COMPANY_EMAIL}
               </a>
             </p>
             <p className="space-x-2 pt-2">
@@ -1161,12 +1159,12 @@ export default function Home() {
                 {t("footer.terms")}
               </a>
               <span className="text-zinc-300 dark:text-zinc-700">|</span>
-              <button
-                onClick={resetCookieConsent}
+              <a
+                href="/regulamin/#cookies"
                 className="text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors cursor-pointer"
               >
                 {t("footer.cookies")}
-              </button>
+              </a>
             </p>
           </div>
         </div>
