@@ -118,7 +118,7 @@ export default function RegulaminPage() {
               </li>
               <li>
                 <span className="font-medium">Logi serwera:</span> Podobnie jak
-                większość stron internetowych, serwer hostingowy (Vercel), na
+                większość stron internetowych, serwer hostingowy (Hostinger), na
                 którym działa strona, automatycznie zapisuje zapytania wysyłane
                 do serwera (m.in. publiczny adres IP, typ przeglądarki, czas
                 zapytania). Dane te są niezbędne do zapewnienia bezpieczeństwa
@@ -133,28 +133,9 @@ export default function RegulaminPage() {
               4. Analityka i pliki cookies
             </h2>
             <p className="mb-3">
-              Serwis wykorzystuje localStorage przeglądarki wyłącznie po to, by
-              zapamiętać Twoją decyzję (zgodę lub jej brak) z paska cookies.
               Serwis nie używa tradycyjnych ciasteczek (cookies) do śledzenia
               użytkowników.
             </p>
-            <p className="mb-3">
-              Dopiero po wyrażeniu przez Ciebie dobrowolnej zgody, serwis
-              uruchamia narzędzia analityczne dostarczane przez hosting Vercel:
-            </p>
-            <ul className="list-disc pl-5 space-y-2">
-              <li>
-                <span className="font-medium">Vercel Analytics</span> — zbiera
-                anonimowe dane o odwiedzinach (np. liczba wizyt, kraj, typ
-                urządzenia). Nie używa ciasteczek i nie śledzi Cię pomiędzy
-                różnymi sesjami.
-              </li>
-              <li>
-                <span className="font-medium">Vercel Speed Insights</span> —
-                mierzy wydajność strony (np. czas ładowania). Dane są w pełni
-                anonimowe.
-              </li>
-            </ul>
           </section>
 
           <section>

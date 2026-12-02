@@ -1,0 +1,13 @@
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com; frame-ancestors 'none'"
+  SetEnvIf Host "^qr-staging\.brzn\.pl$" qr_staging
+  Header always set X-Robots-Tag "noindex, nofollow" env=qr_staging
+</IfModule>
+<Files "opengraph-image">
+  ForceType image/png
+</Files>

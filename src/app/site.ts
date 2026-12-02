@@ -1,1 +1,1 @@
-export const SITE_URL = "https://qr.birchcode.com";
+export const SITE_URL = "https://qr.brzn.pl";

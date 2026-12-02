@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SITE_URL } from "./site";
-import AnalyticsProvider from "./components/AnalyticsProvider";
-import CookieBanner from "./components/CookieBanner";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { I18nProvider } from "./i18n";
 import "./globals.css";
@@ -82,8 +80,6 @@ export default function RootLayout({
         >
           <I18nProvider>
             {children}
-            <CookieBanner />
-            <AnalyticsProvider />
           </I18nProvider>
         </ThemeProvider>
       </body>

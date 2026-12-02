@@ -1,0 +1,23 @@
+{
+  "provider": "Hostinger",
+  "account": {
+    "clientId": 1019982958,
+    "username": "u744757169",
+    "loginEmail": "unverified"
+  },
+  "hostingOrderId": 1009889697,
+  "integrationBranch": "main",
+  "publishDirectory": "out",
+  "environments": {
+    "staging": {
+      "url": "https://qr-staging.brzn.pl",
+      "serviceId": "qr-staging.brzn.pl",
+      "documentRoot": "/home/u744757169/domains/brzn.pl/public_html/qr-staging"
+    },
+    "production": {
+      "url": "https://qr.brzn.pl",
+      "serviceId": "qr.brzn.pl",
+      "documentRoot": "/home/u744757169/domains/brzn.pl/public_html/qr"
+    }
+  }
+}

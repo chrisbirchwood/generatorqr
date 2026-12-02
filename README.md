@@ -2,7 +2,7 @@
 
 Prosty generator kodów QR dla linków `http` i `https`, zbudowany w Next.js. Aplikacja działa po stronie przeglądarki: użytkownik wkleja adres, generuje QR, a następnie może go skopiować do schowka albo pobrać jako plik PNG.
 
-Produkcyjny adres: [qr.birchcode.com](https://qr.birchcode.com)
+Production website: [qr.brzn.pl](https://qr.brzn.pl)
 
 ## Najważniejsze funkcje
 
